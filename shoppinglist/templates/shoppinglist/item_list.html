@@ -3,31 +3,35 @@
 {% block title %} 個別リスト {% endblock %}
 
 {% block main %}
-<form action="{% url 'shoppinglist:list'%}" method="post"> 
+<form action="{% url 'shoppinglist:list'%}" method="post">
 {% csrf_token %}
 {{ form }}
 <input type="submit"/>
 </form>
 <table class="table">
-    <thead class="table-dark">
-        <tr>
-            <th>#</th>
-            <th>名前</th>
-            <th>個数</th>
-            <th>期日</th>
-            <th>済み?</th>
-        </tr>
-    </thead>
-<tbody>
-{% for item in object_list %}
+  <thead class="thead-dark">
     <tr>
-        <td scope="row">{{ item.id }}</td>
-        <td>{{ item.name }}</td>
-        <td>{{ item.count }}</td>
-        <td>{{ item.buy_date }}</td>
-        <td>{% if item.buy == False %} <font color='red'>Not yet</font> {% endif %}{% if item.buy == True %} Yet {% endif %}</td>
+      <th>#</th>
+      <th>名前</th>
+      <th>個数</th>
+      <th>期日</th>
+      <th>済み?</th>
     </tr>
-{% endfor %}
-</tbody>
+  </thead>
+  <tbody>
+  {% for item in object_list %}
+    <tr>
+      <td scope="row">{{ item.id }}</td>
+      <td>{{ item.name }}</td>
+      <td>{{ item.count }}</td>
+      <td>{{ item.buy_date }}</td>
+      <td>{% if item.buy == False %} <font color='red'>Not yet</font> {% endif %}
+          {% if item.buy == True %} Yet {% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
 </table>
+<ul>
+<li><a href="{% url 'shoppinglist:edit' %}">変更</a></li>
+</ul>
 {% endblock %}
